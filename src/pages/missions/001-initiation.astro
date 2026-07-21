@@ -1,0 +1,95 @@
+---
+// src/pages/missions/001-initiation.astro
+import Layout from "../../layouts/Layout.astro";
+import JaggedHeader from "../../components/JaggedHeader.astro";
+import HintBubble from "../../components/HintBubble.astro";
+import TechBadge from "../../components/TechBadge.astro";
+---
+
+<Layout title="Mission Log 001: Initiation">
+  <div style="padding: 2rem; max-width: 800px; margin: 0 auto;">
+    <!-- Header -->
+    <JaggedHeader>Mission Log 001: Initiation</JaggedHeader>
+
+    <p>
+      <strong>Status:</strong> ✅ Complete<br />
+      <strong>Date:</strong>
+      <script>
+        document.write(new Date().toLocaleDateString());
+      </script><br />
+      <strong>Objective:</strong> Establish the digital base of operations.
+    </p>
+
+    <hr style="border: 1px solid var(--ph-red); margin: 2rem 0;" />
+
+    <!-- The Briefing -->
+    <h3>🎯 The Briefing</h3>
+    <p>
+      Today marked the beginning of the Phantom Analyst journey. The objective
+      was to initialize the development environment, configure Git, and spin up
+      the Astro framework. No prior knowledge assumed—just raw execution.
+    </p>
+
+    <!-- The Execution -->
+    <h3>⚔️ Execution Log</h3>
+    <ol>
+      <li>
+        <strong>Environment Setup:</strong> Installed Node.js (LTS) and Git. Verified
+        versions via CLI.
+      </li>
+      <li>
+        <strong>Project Initialization:</strong> Ran <code
+          >npm create astro@latest</code
+        > to scaffold the project.
+      </li>
+      <li>
+        <strong>Version Control:</strong> Initialized a local Git repository and pushed
+        the first commit to GitHub.
+      </li>
+    </ol>
+
+    <!-- The Obstacle -->
+    <h3>⚠️ Encountered Glitch</h3>
+    <p>
+      Initially, the <code>global.css</code> file returned a 404 error. The path
+      was incorrect because Astro treats source files differently than static assets.
+    </p>
+
+    <!-- The Hint Bubble (The "Loot") -->
+    <HintBubble>
+      <span slot="title">PHANTOM HINT</span>
+      In Astro, never link to CSS in <code>src/</code> with a <code
+        >&lt;link&gt;</code
+      > tag. Always <strong>import</strong> it at the top of your layout file (e.g.,
+      <code>import '../styles/global.css'</code>) to let the compiler bundle it
+      correctly!
+    </HintBubble>
+
+    <p>
+      Fixed by switching to an import statement. The error vanished instantly.
+    </p>
+
+    <!-- Tech Stack -->
+    <h3>🛠️ Tech Stack Used</h3>
+    <div>
+      <TechBadge>Node.js</TechBadge>
+      <TechBadge>Git</TechBadge>
+      <TechBadge>Astro</TechBadge>
+      <TechBadge>VS Code</TechBadge>
+    </div>
+
+    <!-- Conclusion -->
+    <h3>🏆 Mission Complete</h3>
+    <p>
+      The base is secure. The vault is initialized. Tomorrow, we apply the mask.
+    </p>
+
+    <div style="margin-top: 2rem; text-align: right;">
+      <a
+        href="/"
+        style="color: var(--ph-white); border: 2px solid var(--ph-red); padding: 0.5rem 1rem; text-decoration: none; font-family: var(--font-header);"
+        >RETURN TO BASE</a
+      >
+    </div>
+  </div>
+</Layout>

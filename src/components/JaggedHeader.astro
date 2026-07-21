@@ -1,0 +1,87 @@
+<!-- src/components/JaggedHeader.astro -->
+<style>
+  .header-container {
+    display: inline-block;
+    margin: 1.5rem 0;
+    position: relative;
+    /* Animation Start State */
+    opacity: 0;
+    transform: translateX(-100px);
+    animation: slideInGlitch 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+      forwards;
+  }
+
+  /* The White Border Layer (Outer) - Steeper Angle */
+  .header-border {
+    display: inline-block;
+    background-color: var(--ph-stroke); /* White */
+    padding: 1px 0.2rem 1px 0.2rem; /* Extra padding for border thickness */
+
+    /* Steeper Skew */
+    transform: skewX(-22deg);
+
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The Red Content Layer (Inner) - Shallower Angle */
+  .header-content {
+    display: block;
+    background-color: var(--ph-red); /* Red */
+    color: var(--ph-white);
+    padding: 1.5rem 1.5rem 1.5rem 0.5rem;
+    border: var(--ph-white) 2px solid;
+
+    /* Shallower Skew */
+    transform: skewX(-12deg);
+
+    position: relative;
+    z-index: 2;
+  }
+
+  /* The Text - Counter-Skewed to be Upright */
+  .header-text {
+    display: block;
+    font-family: var(--font-header);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    /* Counter-Skew (Must match the Red Layer's angle to be upright) */
+    transform: skewX(22deg);
+
+    text-shadow: 2px 2px 0px #000;
+    line-height: 1.1;
+  }
+
+  .header-sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ph-yellow);
+    margin-top: 0.3rem;
+    transform: skewX(12deg);
+    font-weight: normal;
+    letter-spacing: 1px;
+  }
+
+  @keyframes slideInGlitch {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+</style>
+
+<div class="header-container">
+  <div class="header-border">
+    <div class="header-content">
+      <span class="header-text">
+        <slot name="emoji">🎯</slot>
+        <slot />
+      </span>
+      <slot name="sub" />
+    </div>
+  </div>
+</div>

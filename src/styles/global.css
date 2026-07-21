@@ -1,0 +1,68 @@
+/* src/styles/global.css */
+
+:root {
+  /* Persona 5 Inspired Palette */
+  --ph-red: #ff003c;       /* The primary attack color */
+  --ph-black: #1a1a1a;     /* Deep background */
+  --ph-dark-gray: #2d2d2d; /* Secondary background */
+  --ph-white: #f0f0f0;     /* Text color */
+  --ph-yellow: #ffd700;    /* Highlights/Alerts */
+  --ph-stroke: #ffffff;    /* White outline for comic effect */
+
+  /* Typography */
+  --font-header: 'Bangers', cursive;
+  --font-body: 'Roboto Mono', monospace;
+}
+
+/* Global Reset & Base Styles */
+body {
+  background-color: var(--ph-black);
+  color: var(--ph-white);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* Header Styling - The "Sliding Text" Effect */
+h1, h2, h3, h4 {
+  font-family: var(--font-header);
+  color: var(--ph-red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0px var(--ph-stroke); /* Comic book shadow */
+  margin-top: 2rem;
+}
+
+/* Link Styling */
+a {
+  color: var(--ph-red);
+  text-decoration: none;
+  border-bottom: 2px solid var(--ph-red);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  background-color: var(--ph-red);
+  color: var(--ph-white);
+  transform: skewX(-10deg); /* The "Jolt" effect on hover */
+}
+
+/* Code Blocks - Make them look like terminal output */
+code {
+  background-color: var(--ph-dark-gray);
+  color: var(--ph-yellow);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  border: 1px solid var(--ph-red);
+}
+
+pre {
+  background-color: var(--ph-dark-gray);
+  border: 2px solid var(--ph-red);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}

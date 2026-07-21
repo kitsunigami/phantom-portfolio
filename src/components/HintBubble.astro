@@ -1,0 +1,104 @@
+<!-- src/components/HintBubble.astro -->
+<style>
+  .hint-container {
+    margin: 2rem 0;
+    position: relative;
+    padding-top: 2.5rem;
+    display: inline-block;
+    width: 100%;
+  }
+
+  /* The Wrapper: White Border (Skewed) */
+  .hint-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    background-color: var(--ph-stroke); /* White */
+    padding: 4px;
+
+    /* SKEW THE BOX */
+    transform: skewX(-15deg);
+
+    /* Animation Start State */
+    opacity: 0;
+    transform: skewX(-15deg) translateX(-50px);
+    animation: slideInSkew 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform-origin: left center;
+  }
+
+  /* The Inner Box: Red Content (Also Skewed) */
+  .hint-bubble {
+    position: relative;
+    background-color: var(--ph-red); /* Red */
+    color: var(--ph-white);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+
+    /* Apply the SAME skew to the red box so it fills the wrapper */
+    transform: skewX(-10deg);
+    border: var(--ph-white) 2px solid;
+
+    font-family: var(--font-body);
+    font-weight: bold;
+    z-index: 2;
+  }
+
+  /* The Content: Un-Skew the TEXT so it's readable */
+  .hint-content-inner {
+    transform: skewX(12deg); /* Counter-skew */
+    display: block;
+  }
+
+  .hint-title {
+    display: block;
+    font-family: var(--font-header);
+    font-size: 1.2rem;
+    color: var(--ph-yellow);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0px #000;
+  }
+
+  /* The Icon: Upright (No skew) */
+  .hint-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--ph-yellow);
+    color: var(--ph-black);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border: 3px solid var(--ph-stroke);
+    box-shadow: 3px 3px 0px #000;
+    z-index: 10;
+
+    /* Ensure icon is NOT skewed */
+    transform: none;
+  }
+
+  @keyframes slideInSkew {
+    to {
+      opacity: 1;
+      transform: skewX(-12deg) translateX(0);
+    }
+  }
+</style>
+
+<div class="hint-container">
+  <div class="hint-icon">💡</div>
+
+  <div class="hint-wrapper">
+    <div class="hint-bubble">
+      <div class="hint-content-inner">
+        <span class="hint-title"><slot name="title">PHANTOM HINT</slot></span>
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>
